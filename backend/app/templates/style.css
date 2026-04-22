@@ -20,17 +20,17 @@
 html, body {
   margin: 0;
   padding: 0;
-  background: #1b1a17;
+}
+
+/* ---------- The paper sheet ---------- */
+.paper {
   color: var(--ink);
   font-family: var(--serif-body);
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
 
-/* ---------- The paper sheet ---------- */
-.paper {
   max-width: 1180px;
   margin: 2.5rem auto;
   padding: 3rem 3.25rem 2.5rem;
@@ -995,7 +995,6 @@ html, body {
   flex-direction: column;
   align-items: center;
   padding: 2rem 2.5rem;
-  background: #f9f6ee;
   font-family: 'Playfair Display', serif;
   min-height: 100vh;
 }
