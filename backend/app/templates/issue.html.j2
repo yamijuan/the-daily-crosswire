@@ -13,6 +13,45 @@
 
 <main class="paper">
 
+{# ── COVER PAGE ─────────────────────────────────────────────────── #}
+<div class="cover-page">
+
+  <div class="cover-eyebrow">{{ topic_list }}</div>
+  <h1 class="cover-nameplate">{{ paper_name }}</h1>
+  <div class="cover-datebar">
+    <span>{{ strings.vol }} {{ volume }} · {{ strings.no }} {{ number }}</span>
+    <span>{{ issue_date_pretty }}</span>
+    <span>{{ strings.city_edition }}</span>
+  </div>
+
+  {% if hero %}
+  <div class="cover-hero">
+    <div class="cover-hero-kicker">{{ hero.topic_name }} · {{ strings.lead }}</div>
+    <h2 class="cover-hero-hed">{{ hero.rendered_title }}</h2>
+    {% if hero.body %}
+      {% set dot = hero.body.find('. ') %}
+      <p class="cover-hero-dek">{{ hero.body if dot == -1 else hero.body[:dot + 1] }}</p>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="cover-grid">
+    {% for beat in beats %}
+    <div class="cover-card">
+      <div class="cover-card-kicker">{{ beat.topic_name }}</div>
+      {% if beat.lead %}
+        <h3 class="cover-card-hed">{{ beat.lead.rendered_title }}</h3>
+      {% endif %}
+      {% for story in beat.stories[:2] %}
+        <p class="cover-card-item">— {{ story.rendered_title }}</p>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+{# ── END COVER PAGE ──────────────────────────────────────────────── #}
+
   <header class="masthead">
     <div class="edition-line">
       <span>{{ strings.vol }} {{ volume }} &middot; {{ strings.no }} {{ number }}</span>
